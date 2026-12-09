@@ -34,7 +34,7 @@ GPU test job measures the real number before you commit to the full run.
 
 | Step | Where | Expected time |
 |---|---|---|
-| `setup_env.sh` | login node | ~10 min |
+| `setup_env.sh` | interactive `srun` session | ~10–15 min |
 | `prepare_data.sbatch` (2.6B tokens) | CPU job, 16 cores | ~30–90 min (download speed) |
 | `gputest.sbatch` | 1 GPU | ~15 min |
 | Training, 2.5B tokens, A100 (150–190k tok/s, MFU ~35–45%) | 1 GPU | **~4–5 h** (one 8 h job) |
@@ -89,10 +89,13 @@ To see which GPUs are free right now (`idle` or `mix` means available):
 sinfo -p gpu -o "%G %t %D" | grep -E "h200|a100"
 ```
 
-**3. One-time setup on a login node** (~10 min). It creates the env, caches HellaSwag, ARC-Easy and the GPT-2 weights, and runs the quick CPU test:
+**3. One-time setup in an interactive compute session** (~10–15 min). Explorer's login node kills `conda create`, so start a session first. The setup creates the env, caches HellaSwag, ARC-Easy and the GPT-2 weights, and runs the quick CPU test. Keep the window open until it prints `Setup complete.`:
 ```bash
-bash slurm/setup_env.sh
+srun --partition=short --cpus-per-task=4 --mem=16G --time=01:00:00 --pty /bin/bash
+cd ~/gpt124m && bash slurm/setup_env.sh
+exit
 ```
+If an earlier attempt died halfway, delete the env first: `rm -rf /scratch/$USER/envs/gpt124m`.
 To keep data on lab storage instead, put `SCRATCH_DIR=/cslstorage/<path>` in front of this and every later command, or edit `common.sh`.
 
 **4. Prepare the data** (CPU job, ~30–90 min, ~5.2 GB):
