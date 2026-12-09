@@ -1,0 +1,15 @@
+# environments and caches
+.venv/
+.hf_cache/
+__pycache__/
+*.pyc
+
+# data, runs, checkpoints and logs (large, regenerated on the cluster)
+data/
+runs/
+logs/
+*.pt
+*.bin
+
+# upload archive
+*.tgz

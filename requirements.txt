@@ -1,0 +1,8 @@
+# Tested together locally (CPU smoke test, Python 3.13): torch 2.15, tiktoken 0.14, datasets 5.2,
+# transformers 5.27, matplotlib 3.11, numpy 2.5. On the cluster the default torch wheel brings CUDA.
+torch>=2.4
+numpy
+tiktoken
+datasets
+transformers
+matplotlib
