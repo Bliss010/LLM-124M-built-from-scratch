@@ -191,3 +191,14 @@ To test the data pipeline on a few documents, run `.\.venv\Scripts\python prepar
 | `loss is nan; stopping` | Resubmit: it resumes from the last good checkpoint. If it repeats, lower `--lr` to 3e-4 |
 | No A100 available for hours | Use any GPU with ≥ 24 GB, and `--token_budget 1e9` if the ETA is too long |
 | `$'\r': command not found` | The scripts got Windows line endings: `sed -i 's/\r$//' slurm/*` |
+
+## ARC-Challenge and OpenBookQA
+
+`eval_extra.py` evaluates both models on ARC-Challenge and OpenBookQA, using the same scoring as `eval_hellaswag.py`. Run: `sbatch slurm/eval_extra.sbatch /path/to/step_004769.pt`
+
+| | Ours | GPT-2 124M | Random |
+|---|---|---|---|
+| ARC-Challenge (acc) | 19.6% | 18.8% | 25% |
+| OpenBookQA (acc_norm) | 29.4% | 27.0% | 25% |
+
+Both models are near chance, as expected for this size. Ours is slightly ahead, within noise.
