@@ -1,16 +1,16 @@
-"""Extra benchmarks from the project proposal: ARC-Challenge and OpenBookQA.
+"""Benchmarks from the project proposal: ARC-Challenge and OpenBookQA.
 
 Uses the same scoring code as eval_hellaswag.py (imported from it), so the numbers are directly
 comparable with the HellaSwag and ARC-Easy results. It does not change any existing file.
 
-    python eval_extra.py --download_only                     # once, needs internet
-    python eval_extra.py --gpt2                              # OpenAI GPT-2 124M only
-    python eval_extra.py --gpt2 --ckpt PATH/step_004769.pt   # GPT-2 and our final model
-    python eval_extra.py --gpt2 --limit 50 --device cpu      # quick check
+    python eval_arc_obqa.py --download_only                     # once, needs internet
+    python eval_arc_obqa.py --gpt2                              # OpenAI GPT-2 124M only
+    python eval_arc_obqa.py --gpt2 --ckpt PATH/step_004769.pt   # GPT-2 and our final model
+    python eval_arc_obqa.py --gpt2 --limit 50 --device cpu      # quick check
 
 Random guessing: 25% on both (OpenBookQA always has 4 options; ARC-Challenge almost always 4).
 Standard metrics: ARC-Challenge -> acc, OpenBookQA -> acc_norm. Both are reported.
-Results are appended to --out (default results_extra.jsonl); finished entries are skipped.
+Results are appended to --out (default results_arc_obqa.jsonl); finished entries are skipped.
 """
 import argparse
 import json
@@ -78,7 +78,7 @@ def main():
     p.add_argument("--tasks", nargs="+", default=TASKS, choices=TASKS)
     p.add_argument("--limit", type=int, default=0, help="first N questions only (0 = all)")
     p.add_argument("--data_dir", default=os.environ.get("EVAL_DATA_DIR", "data/eval"))
-    p.add_argument("--out", default="results_extra.jsonl")
+    p.add_argument("--out", default="results_arc_obqa.jsonl")
     p.add_argument("--batch_rows", type=int, default=64)
     p.add_argument("--device", default="auto")
     p.add_argument("--force", action="store_true")
